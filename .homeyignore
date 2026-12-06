@@ -5,3 +5,8 @@
 .idea
 docs/*
 test/*
+.github/
+.nvmrc
+AGENTS.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
