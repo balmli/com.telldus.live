@@ -1,4 +1,7 @@
 {
+  "1.3.2": {
+    "en": "Devices can now be added even if one of your gateways is unavailable. Improved stability."
+  },
   "1.3.1": {
     "en": "Updated Telldus Live API URL."
   },

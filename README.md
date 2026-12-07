@@ -49,6 +49,11 @@ Use at your own risk. I accept no responsibility for any damages caused by using
 
 ## Release Notes:
 
+#### 1.3.2
+
+- Devices can now be added even if one of your gateways is unavailable
+- Improved stability
+
 #### 1.3.1
 
 - Updated Telldus Live API URL
