@@ -21,8 +21,8 @@
   },
   "homepage": "https://github.com/balmli/com.telldus.live#readme",
   "dependencies": {
-    "debug": "^3.1.0",
-    "node-fetch": "^2.6.0",
+    "debug": "^4.4.3",
+    "node-fetch": "^3.3.2",
     "oauth-1.0a": "^2.2.2"
   }
 }
