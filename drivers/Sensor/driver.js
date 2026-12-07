@@ -10,14 +10,23 @@ module.exports = class SensorDriver extends Homey.Driver {
         try {
             const apis = this.homey.app.getApi();
             let devices = [];
+            const errors = [];
 
             for (let api of apis) {
                 const telldusClientId = api.clientId;
                 const online = true;
-                const telldusSensors = await api.api.listSensors({
-                    telldusClientId: api.driverId === constantsDriver.DRIVER_CLIENT_LIVE ? telldusClientId : undefined,
-                    online
-                });
+                let telldusSensors;
+                try {
+                    telldusSensors = await api.api.listSensors({
+                        telldusClientId: api.driverId === constantsDriver.DRIVER_CLIENT_LIVE ? telldusClientId : undefined,
+                        online
+                    });
+                } catch (err) {
+                    // One unreachable gateway should not hide the others
+                    this.log(`onPairListDevices: failed to list sensors for ${api.shortName || telldusClientId}`, err);
+                    errors.push(`${api.shortName || telldusClientId}: ${err.message || err}`);
+                    continue;
+                }
 
                 for (let telldusSensor of telldusSensors) {
                     let capabilities = [];
@@ -59,11 +68,15 @@ module.exports = class SensorDriver extends Homey.Driver {
                 }
             }
 
+            if (errors.length > 0 && errors.length === apis.length) {
+                throw new Error(errors.join('; '));
+            }
+
             return devices;
 
         } catch (err) {
             this.log('onPairListDevices error', err);
-            throw new Error("Failed to retrieve sensors.");
+            throw new Error(`Failed to retrieve sensors: ${err.message || err}`);
         }
     }
 
