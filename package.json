@@ -7,8 +7,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "run": "homeyConfig compose && athom project --run",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "homey app run",
+    "start:remote": "homey app run --remote",
+    "validate": "homey app validate --level publish"
   },
   "repository": {
     "type": "git",
