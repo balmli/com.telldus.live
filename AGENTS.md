@@ -47,7 +47,7 @@ GitHub Actions (`.github/workflows/validate.yml`) runs on pushes to `main` and o
 ## Releasing
 
 1. Bump the version in `.homeycompose/app.json`.
-2. Add release notes to `.homeychangelog.json` (and README.md if it has release notes).
+2. Add end-user-friendly notes to `.homeychangelog.json` and release notes to `CHANGELOG.md` (never in README.md).
 3. Run `homey app validate`, which regenerates the root `app.json`.
 
 Changes go through pull requests that Bjørnar reviews and merges.
