@@ -16,10 +16,13 @@ Homey SDK v3 app for Telldus Live, written in JavaScript (no build step). It add
 ## Commands
 
 ```bash
-npm ci              # install locked dependencies (required before homey app run/publish)
-homey app validate  # validate the app and regenerate app.json
-homey app run       # run on a Homey for development
+npm ci                  # install locked dependencies (required before npm start or homey app publish)
+npm run validate        # homey app validate --level publish (regenerates app.json)
+npm start               # homey app run: run on a Homey for development
+npm run start:remote    # homey app run --remote: run on the Homey itself
 ```
+
+There is no `npm test` script, because the app has no tests.
 
 `node_modules/` is not committed. The Homey CLI copies production dependencies from the local `node_modules/`, so run `npm ci` before `homey app run` or `homey app publish`.
 
